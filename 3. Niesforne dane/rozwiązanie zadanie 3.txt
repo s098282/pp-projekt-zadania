@@ -1,0 +1,12 @@
+Użyte komendy:
+
+grep -v '^[[:space:]]*$' dane.txt > dane_clean.txt
+#[Usuwa puste linie (lub linie zawierające tylko spacje/tabulatory) z pliku dane.txt i zapisuje wynik do dane_clean.txt]
+
+
+echo -e "x\ty\tz" > dane_3kolumny.txt
+#[Tworzy plik dane_3kolumny.txt i wpisuje do niego nagłówek "x y z"]
+
+
+paste -d $'\t' - - - < dane_clean.txt >> dane_3kolumny.txt
+#[Łączy kolejne 3 linie z dane_clean.txt w jedną linię z 3 kolumnami (oddzielonymi tabulatorem) i dopisuje wynik do dane_3kolumny.txt.]

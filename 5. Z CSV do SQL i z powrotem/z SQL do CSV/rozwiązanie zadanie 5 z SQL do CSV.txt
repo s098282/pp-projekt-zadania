@@ -1,0 +1,12 @@
+Użyte komendy:
+
+grep "INSERT INTO" steps-2csv.sql | sed 's/.*VALUES (//' | sed 's/);$//' | tr -d ' ' | sed 's/,/;/g' > wynik.csv
+#[Wybiera tylko linie zawierające: INSERT INTO, Usuwa wszystko przed VALUES (, Usuwa końcowe ");", Usuwa wszystkie spacje, Zamienia przecinki na średniki]
+
+
+sed -E 's/^([0-9]+)000;/\1;/' wynik.csv > kopia.csv && mv kopia.csv wynik.csv
+#[Zmienia timestamp z milisekund na sekundy (usuwa trzy ostatnie zera z pierwszej kolumny)]
+
+
+sed -i '1i dateTime;steps;synced' wynik.csv
+#[Dodaje nagłówek na początku pliku]

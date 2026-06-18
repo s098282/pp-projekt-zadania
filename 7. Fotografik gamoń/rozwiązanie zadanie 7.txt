@@ -1,0 +1,35 @@
+Użyte komendy:
+
+pacman -Syu
+#[aktualizuje cały system MSYS2]
+
+pacman -S mingw-w64-ucrt-x86_64-7zip
+#[Instaluje 7-Zip dla środowiska UCRT64.]
+
+7z x kopie-1.zip -okopie1
+#[wypakowuje do folderu kopie1]
+
+7z x kopie-2.zip -okopie2
+#[wypakowuje do folderu kopie2]
+
+
+for f in *.zip; do
+  7z x "$f"
+done
+#[rozpakowuje wszystkie pliki z folderów <data>.zip]
+
+
+for f in *.png; do
+  magick "$f" "${f%.png}.jpg"
+done
+#[zamienia format z png na jpg]
+
+
+for f in *.jpg; do
+  magick "$f" -units PixelsPerInch -density 96x96 -resize x720 "tmp_$f" && mv "tmp_$f" "$f"
+done
+#[zmienia dpi na 96x96 i wysokość na 720]
+
+
+7z a wynik.zip kopie1 kopie2
+#[pakuje wszystko w jeden zip]

@@ -1,0 +1,9 @@
+Użyte komendy:
+
+magick montage $(ls *.jpg | head -n 8) \
+  -tile 2x4 \
+  -geometry 800x600+10+60 \
+  -set label '%f' \
+  -pointsize 28 \
+  output.pdf
+#[Generuje plik pdf (komendę należy wywołać "będąc" w folderze ze zdjęciami (o nazwie "pliki"))]

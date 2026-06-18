@@ -1,0 +1,8 @@
+Użyte komendy:
+
+awk -F';' '{print "INSERT INTO stepsData (time, intensity, steps) VALUES (" $1 ", " $2 ", " $3 ");"}' > wynik.sql
+#[Generuje polecenia SQL INSERT na podstawie danych wejściowych (np. z pliku CSV z separatorem ;) i zapisuje je do pliku wynik.sql]
+
+
+sed -i '1d' wynik.sql
+#[Usuwa pierwszą linię z pliku wynik.sql]

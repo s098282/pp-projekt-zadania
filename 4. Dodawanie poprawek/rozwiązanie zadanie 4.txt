@@ -1,0 +1,24 @@
+Użyte komendy:
+
+dos2unix lista.txt
+#[Konwertuje plik z formatu Windows (CRLF) na format Unix/Linux (LF).]
+
+
+dos2unix lista-pop.txt
+#[Konwertuje plik z formatu Windows (CRLF) na format Unix/Linux (LF).]
+
+
+diff lista.txt lista-pop.txt > wynik.patch
+#[Porównuje dwa pliki i zapisuje różnice do pliku wynik.patch]
+
+
+patch lista.txt wynik.patch
+#[Modyfikuje lista.txt, stosując zmiany zapisane w wynik.patch]
+
+
+md5sum lista.txt
+#[Oblicza sumę kontrolną MD5 pliku lista.txt]
+
+
+md5sum lista-pop.txt
+#[Oblicza sumę kontrolną MD5 pliku lista-pop.txt]

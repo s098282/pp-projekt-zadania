@@ -1,0 +1,33 @@
+Użyte komendy:
+
+pacman -Syu
+#[aktualizuje cały system MSYS2]
+
+pacman -S mingw-w64-ucrt-x86_64-7zip
+#[Instaluje 7-Zip dla środowiska UCRT64.]
+
+7z x kopie-1.zip -okopie1
+#[wypakowuje do folderu kopie1]
+
+7z x kopie-2.zip -okopie2
+#[wypakowuje do folderu kopie2]
+
+mkdir zadanie
+#[tworzy folder]
+
+cp kopie1/*.zip kopie2/*.zip zadanie/
+#[kopiuje dane do folderu]
+
+cd zadanie
+#[przechodzi do folderu]
+
+
+for plik in *.zip
+do
+    rok=${plik:0:4}
+    miesiac=${plik:5:2}
+
+    mkdir -p "$rok/$miesiac"
+    mv "$plik" "$rok/$miesiac/"
+done
+#[sortuje pliki zip]
